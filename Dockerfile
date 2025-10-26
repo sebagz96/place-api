@@ -10,6 +10,8 @@ RUN apt-get update && apt-get install -y \
 
 WORKDIR /var/www
 
+COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
+
 COPY . .
 
 EXPOSE 9000
